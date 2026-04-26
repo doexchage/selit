@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Device | Selit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-recycle"></i> Selit
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Sell</a></li>
+                <li><a href="#">Buy</a></li>
+                <li><a href="#">Repair</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-outline">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sell Header -->
+    <header class="sell-header">
+        <div class="container">
+            <h1 id="sellTitle">Sell Your Device</h1>
+            <p class="text-muted">Get the best value in 3 simple steps</p>
+        </div>
+    </header>
+
+    <!-- Sell Flow Container -->
+    <main class="container">
+        <div class="sell-container">
+            
+            <div class="breadcrumb" id="breadcrumb">
+                <span id="crumb-brand" class="active">1. Brand</span> >
+                <span id="crumb-model">2. Model</span> >
+                <span id="crumb-condition">3. Condition</span> >
+                <span id="crumb-quote">4. Quote</span>
+            </div>
+
+            <!-- Step 1: Select Brand -->
+            <div id="step-brand" class="step-content active">
+                <h2>Select Brand</h2>
+                <div class="selection-grid" id="brandGrid">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+
+            <!-- Step 2: Select Model -->
+            <div id="step-model" class="step-content">
+                <h2>Select Model</h2>
+                <button class="btn btn-outline" style="margin-bottom: 20px;" id="btnBackToBrand">
+                    <i class="fa-solid fa-arrow-left"></i> Back
+                </button>
+                <div class="selection-grid" id="modelGrid">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+
+            <!-- Step 3: Condition -->
+            <div id="step-condition" class="step-content">
+                <h2>Device Condition</h2>
+                <button class="btn btn-outline" style="margin-bottom: 20px;" id="btnBackToModel">
+                    <i class="fa-solid fa-arrow-left"></i> Back
+                </button>
+                <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+                    <label class="selection-item" style="text-align: left; display: flex; align-items: center; gap: 15px;">
+                        <input type="radio" name="condition" value="flawless" checked>
+                        <div>
+                            <strong>Flawless</strong>
+                            <p class="text-muted" style="font-size: 0.85rem; margin:0;">Looks like new, no scratches, battery > 85%.</p>
+                        </div>
+                    </label>
+                    <label class="selection-item" style="text-align: left; display: flex; align-items: center; gap: 15px;">
+                        <input type="radio" name="condition" value="good">
+                        <div>
+                            <strong>Good</strong>
+                            <p class="text-muted" style="font-size: 0.85rem; margin:0;">Minor scratches, all features work perfectly.</p>
+                        </div>
+                    </label>
+                    <label class="selection-item" style="text-align: left; display: flex; align-items: center; gap: 15px;">
+                        <input type="radio" name="condition" value="average">
+                        <div>
+                            <strong>Average</strong>
+                            <p class="text-muted" style="font-size: 0.85rem; margin:0;">Heavy scratches, dents, but fully functional.</p>
+                        </div>
+                    </label>
+                </div>
+                <div style="margin-top: 30px; text-align: right;">
+                    <button class="btn btn-primary" id="btnGetQuote">Get Exact Value</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Quote -->
+            <div id="step-quote" class="step-content text-center">
+                <div class="icon-wrapper" style="margin: 0 auto 20px;">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h2>Your Estimated Price</h2>
+                <p class="text-muted" id="selectedDeviceName">Apple iPhone 13 (Flawless)</p>
+                <div style="margin: 30px 0;">
+                    <h1 class="highlight" style="font-size: 3rem;" id="finalQuotePrice">₹0</h1>
+                    <p>Free pickup • Instant payment</p>
+                </div>
+                <div style="display: flex; gap: 15px; justify-content: center; margin-top: 30px;">
+                    <button class="btn btn-outline" id="btnRecalculate">Recalculate</button>
+                    <button class="btn btn-primary" id="btnProceed">Schedule Pickup</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 Selit. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
